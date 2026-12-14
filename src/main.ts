@@ -6,6 +6,8 @@ import { renderFixPanel } from './ui/fix-panel'
 import { renderRepoPanel } from './ui/repo-panel'
 import { renderScanPanel } from './ui/scan-panel'
 import { Store, initialState } from './ui/state'
+import { mountGhostCommitChallenge } from './student-challenge'
+import { readingSectionMarkup } from './reading'
 
 /**
  * Panels re-render wholesale on every state change — the app is small enough that
@@ -38,6 +40,21 @@ function preservingFocus(render: () => void): void {
 }
 
 async function boot(): Promise<void> {
+  const challenge = document.getElementById('challenge')
+  const reading = document.getElementById('lecture-reading')
+  if (!challenge) throw new Error('Challenge mount point is missing.')
+  if (!reading) throw new Error('Further reading mount point is missing.')
+  mountGhostCommitChallenge(challenge)
+  reading.innerHTML = readingSectionMarkup()
+
+  const normalizeChallengeHash = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`)
+    }
+  }
+  normalizeChallengeHash()
+  window.addEventListener('hashchange', normalizeChallengeHash)
+
   const store = new Store(await initialState('sha1'))
 
   const repoRoot = byId('panel-repo')

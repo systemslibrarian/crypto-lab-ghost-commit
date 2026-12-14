@@ -118,7 +118,7 @@ describe.each(ALGOS)('the demo repository, hashed with %s', (algo) => {
 
   it('reproduces every blob id, path by path', async () => {
     for (const [index, step] of SCENARIO.entries()) {
-      const wanted: Record<string, string> = expected[index]?.blobs ?? {}
+      const wanted = (expected[index]?.blobs ?? {}) as Record<string, string>
       for (const [path, content] of Object.entries(step.snapshot)) {
         expect(await hashBlob(content, algo), `${step.id}:${path}`).toBe(wanted[path])
       }

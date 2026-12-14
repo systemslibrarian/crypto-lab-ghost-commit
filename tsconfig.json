@@ -16,8 +16,8 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "types": ["vitest/globals", "node"]
+    "exactOptionalPropertyTypes": false,
+    "types": ["vitest/globals", "vite/client", "node"]
   },
   "include": ["src", "e2e", "tools", "vite.config.ts", "playwright.config.ts"]
 }

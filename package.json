@@ -5,11 +5,15 @@
   "type": "module",
   "description": "Commit a secret, delete it, and find the earlier version in reachable git history — with real git object hashing and real Shannon-entropy detection, in the browser.",
   "scripts": {
+    "check": "npm run build && npm test && npm run test:python && npm run test:challenge && npm run test:challenge-mutations && npm run test:a11y",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:a11y": "playwright test",
+    "test:a11y": "playwright test e2e/a11y.spec.ts e2e/challenge-a11y.spec.ts",
+    "test:challenge": "playwright test e2e/challenge.spec.ts e2e/reading.spec.ts",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
+    "test:python": "python3 -m unittest discover -s python/tests",
     "shots": "SHOTS=1 playwright test e2e/shots.spec.ts",
     "kat:regen": "node tools/gen-git-kat.ts"
   },
@@ -17,6 +21,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "crypto-lab-hidden-bit": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "^5.9.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"

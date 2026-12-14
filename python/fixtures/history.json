@@ -1,0 +1,15 @@
+{
+  "secret": "acmepay_live_0123456789abcdef01234567",
+  "formats": {
+    "sha1": {
+      "head": "e31959c2026394a4ac4414daa4b947594b5d2ce7",
+      "leaked_blob": "0dce5d769e5f1866180ce38c0ba319a3960e83c0",
+      "object_count": 25
+    },
+    "sha256": {
+      "head": "d7d7b87269fceff293975a6272c601d301881666428a93326c621d7d274757ef",
+      "leaked_blob": "eab195f9ff7f728e734d9be20eb5a5f6bf1595a838f45df945c5ad57452652da",
+      "object_count": 25
+    }
+  }
+}

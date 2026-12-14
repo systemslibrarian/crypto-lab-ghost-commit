@@ -5,3 +5,5 @@ test-results/
 playwright-report/
 *.local
 chat.md
+__pycache__/
+*.pyc
