@@ -184,6 +184,18 @@
         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
       </aside>
 
+      <!-- The exhibit strip: one jump link per exhibit, in page order, Challenge last.
+           src/ui/exhibit-strip.ts marks the link of the exhibit being read with aria-current. -->
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#panel-repo"><span class="exhibit-strip-num" aria-hidden="true">01</span> The repository</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-scan"><span class="exhibit-strip-num" aria-hidden="true">02</span> Scan it</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-entropy"><span class="exhibit-strip-num" aria-hidden="true">03</span> Why the scanner found it</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-fix"><span class="exhibit-strip-num" aria-hidden="true">04</span> The fix, and the four things that are not</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">05</span> Challenge</a></li>
+        </ol>
+      </nav>
+
       <main>
         <section class="panel intro" aria-labelledby="intro-heading">
           <h2 id="intro-heading">What this is</h2>

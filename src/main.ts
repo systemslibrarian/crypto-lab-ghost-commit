@@ -1,6 +1,7 @@
 import './style.css'
 
 import { byId } from './ui/dom'
+import { mountExhibitStrip } from './ui/exhibit-strip'
 import { renderEntropyPanel } from './ui/entropy-panel'
 import { renderFixPanel } from './ui/fix-panel'
 import { renderRepoPanel } from './ui/repo-panel'
@@ -42,6 +43,7 @@ async function boot(): Promise<void> {
   const challenge = document.getElementById('challenge')
   if (!challenge) throw new Error('Challenge mount point is missing.')
   mountGhostCommitChallenge(challenge)
+  mountExhibitStrip()
 
   const normalizeChallengeHash = (): void => {
     if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
