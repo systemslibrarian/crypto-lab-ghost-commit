@@ -1,7 +1,7 @@
 [
   {
     "label": "Repository and object graph",
-    "citation": "Hammad Afzali, Santiago Torres-Arias, Reza Curtmola and Justin Cappos, “le-git-imate,” Proceedings of the 2018 on Asia Conference on Computer and Communications Security, 2018, pp. 469–482.",
+    "citation": "Hammad Afzali, Santiago Torres-Arias, Reza Curtmola and Justin Cappos, “le-git-imate: Towards Verifiable Web-based Git Repositories,” Proceedings of the 2018 on Asia Conference on Computer and Communications Security, 2018, pp. 469–482.",
     "doi": "10.1145/3196494.3196523",
     "catalogId": "CL13019",
     "checkedUtc": "2026-12-14",
@@ -24,7 +24,7 @@
     "doi": "10.1007/978-3-319-63688-7_19",
     "catalogId": "CL228",
     "checkedUtc": "2026-12-23",
-    "note": "Reports the first collision for the full SHA-1 hash function, the break behind this page’s note that SHA-1 no longer resists collisions and one reason Git gained the SHA-256 object format the repository selector switches to; nothing in this lab depends on collision resistance."
+    "note": "Reports the first collision for the full SHA-1 hash function, the result behind this page’s note that SHA-1 is broken for collision resistance, a property nothing in this lab depends on."
   },
   {
     "label": "Secret leakage in public repositories",
@@ -32,7 +32,7 @@
     "doi": "10.14722/ndss.2019.23418",
     "catalogId": null,
     "checkedUtc": "2026-12-23",
-    "note": "A nearly six-month scan of public GitHub commits and a snapshot of 13% of open-source repositories, searched for private key files and distinctive API key formats much as the format rules here do, found leaked secrets in over 100,000 repositories and thousands of new ones every day: the scale behind this lab’s warning that public-repository crawlers find a pushed key quickly."
+    "note": "A nearly six-month scan of public GitHub commits and a snapshot of 13% of open-source repositories, searched for private key files and distinctive API key formats much as this lab’s format rules do, found secrets leaked in over 100,000 repositories and thousands of new, unique secrets leaked every day: the real-world scale of the leak this lab walks through."
   },
   {
     "label": "HEAD scan versus history walk",
@@ -48,7 +48,7 @@
     "doi": "10.1002/j.1538-7305.1948.tb01338.x",
     "catalogId": "CL18624",
     "checkedUtc": "2026-12-23",
-    "note": "The paper that defines the entropy H = −Σ p·log₂p of a source from the statistical structure of its messages, the sum the entropy exhibit adds up character by character. Entropy measures how evenly a string uses its symbols, which is why this lab calls a high score a hint, not proof, of a secret."
+    "note": "The founding paper of information theory, on the savings that the statistical structure of a source’s messages makes possible, and the source of the Shannon entropy H = −Σ p·log₂p that the entropy exhibit adds up character by character."
   },
   {
     "label": "Challenge",
