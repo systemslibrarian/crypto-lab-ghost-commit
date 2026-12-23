@@ -59,7 +59,7 @@
     "noDoiReason": "USENIX publishes its Security Symposium papers open access on usenix.org without DOIs.",
     "catalogId": "CL21805",
     "checkedUtc": "2026-12-14",
-    "note": "The study distinguishes revocation or renewal, history cleanup and removal from current source; the challenge isolates why current-source removal alone leaves a reachable credential."
+    "note": "A survey of 109 developers and interviews with 14 developers who had leaked a code secret, on how developers prevent such leaks and clean them up; the Challenge shows why removing a secret in a new commit leaves it in the older commits."
   },
   {
     "label": "Delete versus revoke",

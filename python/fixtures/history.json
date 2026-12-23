@@ -1,4 +1,6 @@
 {
+  "source": "The lab's six-commit scenario (src/git/scenario.ts) with the credential below planted in src/config.py, author and committer Ada Rivera <ada@billing.example>, timestamps 1717200000 + 3600 * index, time zone +0000.",
+  "computed_with": "The real git binary (git 2.43.0): git init --object-format=sha1 and --object-format=sha256, one git commit per scenario step with GIT_AUTHOR_DATE and GIT_COMMITTER_DATE set, then git rev-parse HEAD, git cat-file --batch-all-objects --batch-check and git cat-file blob.",
   "secret": "acmepay_live_0123456789abcdef01234567",
   "formats": {
     "sha1": {

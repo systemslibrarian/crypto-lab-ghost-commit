@@ -27,6 +27,8 @@ const evidenceOwner = 'checks exact equality, reachable-history evidence and cle
 const capabilityOwner = 'capability-binds commit, tree and blob reads to previously revealed links'
 const recoveryOwner = 'accepts the complete public history walk and rejects a fixed control'
 const schemaOwner = 'enforces the public-call budget and strict argument and return schemas'
+const freshOwner = 'generates a fresh planted credential for every unseeded instance'
+const explainOwner = 'explains the first failed condition in plain words'
 
 const mutations = [
   ['suffix entropy reduced', 'export const CREDENTIAL_SUFFIX_BYTES = 12', 'export const CREDENTIAL_SUFFIX_BYTES = 11', contractOwner],
@@ -103,6 +105,67 @@ const mutations = [
     "readBytes(raw, 'recover(oracle) result', { exact: CREDENTIAL_LENGTH })",
     "readBytes(raw, 'recover(oracle) result', { min: 1, max: CREDENTIAL_LENGTH })",
     contractOwner,
+  ],
+  [
+    'planted credential fixed',
+    'toHex(crypto.getRandomValues(new Uint8Array(CREDENTIAL_SUFFIX_BYTES)))',
+    'toHex(new Uint8Array(CREDENTIAL_SUFFIX_BYTES))',
+    freshOwner,
+  ],
+  [
+    'object format fixed',
+    "return crypto.getRandomValues(new Uint8Array(1))[0]! & 1 ? 'sha256' : 'sha1'",
+    "return 'sha1' as HashAlgo",
+    freshOwner,
+  ],
+  ['info leaks the credential', 'credential_prefix: CREDENTIAL_PREFIX,', 'credential_prefix: secret,', contractOwner],
+  ['info may be called twice', 'if (infoCalls > 1) throw', 'if (infoCalls > 2) throw', schemaOwner],
+  ['info accepts an argument', 'if (!noArgument(argument)) throw', 'if (false && !noArgument(argument)) throw', schemaOwner],
+  [
+    'object read limit raised by one',
+    'if (objectCalls > OBJECT_QUERY_LIMIT) {',
+    'if (objectCalls > OBJECT_QUERY_LIMIT + 1) {',
+    schemaOwner,
+  ],
+  [
+    'shared helper limit refuses before the game does',
+    'publicLimit: OBJECT_QUERY_LIMIT + 2,',
+    'publicLimit: OBJECT_QUERY_LIMIT + 1,',
+    schemaOwner,
+  ],
+  [
+    'uppercase object ids accepted',
+    '!new RegExp(`^[0-9a-f]{${length}}$`).test(value)',
+    // No $ before a backtick here: String.prototype.replace reads $` as a pattern.
+    "!new RegExp(`^[0-9a-f]{${length}}`, 'i').test(value) || value.length !== length",
+    schemaOwner,
+  ],
+  [
+    'a commit read reveals every commit',
+    'commit.parents.forEach((parent) => revealedCommits.add(parent))',
+    'instance.repo.log.forEach((entry) => revealedCommits.add(entry.hash))',
+    capabilityOwner,
+  ],
+  [
+    'a commit read reveals every tree',
+    'revealedTrees.add(commit.tree)',
+    'instance.repo.log.forEach((entry) => revealedTrees.add(entry.tree))',
+    capabilityOwner,
+  ],
+  [
+    'a tree read reveals every blob',
+    'else revealedBlobs.add(entry.oid)',
+    'else instance.repo.store.entries().forEach(([oid]) => revealedBlobs.add(oid))',
+    capabilityOwner,
+  ],
+  ['judge reports a win for every answer', 'won: result.won,', 'won: true,', recoveryOwner],
+  ['a loss shown with the win title', 'title: result.won ? WON_TITLE : LOST_TITLE,', 'title: WON_TITLE,', recoveryOwner],
+  ['win sentence for an exact but unconfirmed answer', '  if (result.won) {', '  if (result.exact) {', explainOwner],
+  [
+    'history sentence and HEAD sentence swapped',
+    'if (!result.historicalMatch) return',
+    'if (!result.cleanHead) return',
+    explainOwner,
   ],
 ]
 

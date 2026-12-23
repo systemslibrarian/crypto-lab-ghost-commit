@@ -26,7 +26,7 @@ export const READING_LIST: readonly ReadingRecord[] = readingList
  * entry with this official source, under the short name the card's link shows. */
 const CHALLENGE_SOURCE = 'https://www.usenix.org/conference/usenixsecurity23/presentation/krause'
 const SHORT_NAMES: Readonly<Record<string, string>> = {
-  [CHALLENGE_SOURCE]: 'Krause et al. (2023), official USENIX source; no DOI',
+  [CHALLENGE_SOURCE]: 'Krause et al. (2023), USENIX Security',
 }
 
 const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? ''

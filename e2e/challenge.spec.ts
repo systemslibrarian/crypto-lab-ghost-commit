@@ -6,10 +6,17 @@ const SOLUTION = readFileSync(
   new URL('../python/solutions/history_walk.py', import.meta.url),
   'utf8',
 )
+const STARTER = readFileSync(
+  new URL('../python/starters/recover.py', import.meta.url),
+  'utf8',
+)
 const NEGATIVE = `def recover(oracle) -> bytes:
     info = oracle.info()
     return info["credential_prefix"].encode() + b"0" * 24
 `
+// The control: the solution with its idea removed. It reads HEAD only and never follows a
+// parent link, so it never sees the old blob and returns its placeholder.
+const HEAD_ONLY = SOLUTION.replace('for _ in range(info["commit_query_limit"]):', 'for _ in range(1):')
 
 async function runBatch(page: Page, source: string, trials: number): Promise<number> {
   await page.locator('#student-code').fill(source)
@@ -94,6 +101,33 @@ test.describe('Python Ghost Commit history-recovery Challenge', () => {
     await expect(page.locator('#student-state')).toContainText('Run again')
   })
 
+  test('the starter runs and loses, the HEAD-only control loses, and a caught refusal still ends the game', async ({ page }) => {
+    expect(HEAD_ONLY).not.toBe(SOLUTION)
+    await page.goto('./#challenge')
+    await expect(page.locator('#student-code')).toHaveValue(STARTER)
+    expect(await runBatch(page, STARTER, 10)).toBe(0)
+    expect(await runBatch(page, HEAD_ONLY, 10)).toBe(0)
+
+    await runForError(page, `def recover(oracle) -> bytes:
+    info = oracle.info()
+    for _ in range(8):
+        try:
+            oracle.commit(info["head"])
+        except Exception:
+            pass
+    return info["credential_prefix"].encode() + b"0" * 24
+`)
+    await expect(page.locator('#student-state')).toContainText('Over budget')
+    await runForError(page, `def recover(oracle) -> bytes:
+    info = oracle.info()
+    root = oracle.commit(info["head"])["tree"]
+    for _ in range(49):
+        oracle.tree(root)
+    return info["credential_prefix"].encode() + b"0" * 24
+`)
+    await expect(page.locator('#student-state')).toContainText('This game allows at most 48 public tree/blob reads.')
+  })
+
   test('names student exceptions, wrong return types and timeout recovery', async ({ page }) => {
     await page.goto('./#challenge')
     await runForError(page, 'def recover(oracle) -> bytes:\n    raise RuntimeError("student marker")\n')
@@ -101,6 +135,12 @@ test.describe('Python Ghost Commit history-recovery Challenge', () => {
 
     await runForError(page, 'def recover(oracle) -> bytes:\n    return "not bytes"\n')
     await expect(page.locator('#student-state')).toContainText('must be a byte array')
+
+    await runForError(page, 'def recover(oracle) -> bytes:\n    return b"acmepay_live_"\n')
+    await expect(page.locator('#student-state')).toContainText('must be exactly 37 bytes, but you sent 13')
+
+    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.commit("HEAD")\n    return bytes(37)\n')
+    await expect(page.locator('#student-state')).toContainText('needs one lowercase')
 
     await runForError(page, 'def recover(oracle) -> bytes:\n    while True:\n        pass\n')
     await expect(page.locator('#student-state')).toContainText(/time limit|timed out/i)

@@ -156,6 +156,19 @@ export async function evaluateHistoryRecovery(
   return { exact, historicalMatch, cleanHead, won: exact && historicalMatch && cleanHead }
 }
 
+export const WON_TITLE = 'Historical credential recovered'
+export const LOST_TITLE = 'Recovery rejected'
+
+/** The result's sentence for the student: the first condition that failed, or why the answer won. */
+export function explainHistoryRecovery(result: HistoryRecoveryEvaluation): string {
+  if (result.won) {
+    return 'You returned the exact fresh credential. The lab’s scanner confirms that it is in an older commit and no longer in HEAD.'
+  }
+  if (!result.exact) return `These bytes are not the credential that this game planted. Return the exact ${CREDENTIAL_LENGTH} bytes from the old file.`
+  if (!result.historicalMatch) return 'The lab’s scanner did not find this credential in an older commit.'
+  return 'The lab’s scanner still finds this credential in HEAD, the newest commit.'
+}
+
 export async function createGhostCommitRecoveryChallenge(
   options: { readonly secret?: string; readonly algo?: HashAlgo } = {},
 ): Promise<StudentGame<Uint8Array>> {
@@ -175,7 +188,9 @@ export async function createGhostCommitRecoveryChallenge(
 
   return createBudgetedGame<Uint8Array>({
     budget: COMMIT_QUERY_LIMIT,
-    publicLimit: OBJECT_QUERY_LIMIT + 1,
+    // info once plus the object reads, and one more, so that the game's own limits (and
+    // their messages) always refuse a call before the shared helper limit does.
+    publicLimit: OBJECT_QUERY_LIMIT + 2,
     methods: {
       info: {
         counted: false,
@@ -244,14 +259,8 @@ export async function createGhostCommitRecoveryChallenge(
       const result = await evaluateHistoryRecovery(answer, instance)
       return {
         won: result.won,
-        title: result.won ? 'Historical credential recovered' : 'Recovery rejected',
-        detail: result.won
-          ? 'The exact fresh credential came from a reachable historical blob while the same scanner confirmed that HEAD no longer contains it.'
-          : !result.exact
-            ? 'Return the exact UTF-8 credential stored in the reachable history.'
-            : !result.historicalMatch
-              ? 'The returned bytes were not independently found in the reachable history scan.'
-              : 'The newest snapshot is not clean under the declared HEAD-only check.',
+        title: result.won ? WON_TITLE : LOST_TITLE,
+        detail: explainHistoryRecovery(result),
         record: {
           exact_credential: result.exact,
           reachable_history_match: result.historicalMatch,

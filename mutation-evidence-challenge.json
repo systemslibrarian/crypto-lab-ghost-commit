@@ -1,103 +1,193 @@
 {
-  "recordedAt": "2026-12-14T15:56:23.237Z",
+  "recordedAt": "2026-12-23T17:36:13.614Z",
   "source": "src/challenge/history-recovery.ts",
-  "expectedMutationCount": 15,
+  "expectedMutationCount": 30,
   "baselinePassed": true,
-  "baselineArtifactSha256": "c2a52c4b804e0b8d43efe6717c596cb279942301075ae006b233d1febabf6c76",
-  "sourceSha256": "cbaf7589a1cf6e96607b5478aadce11e83394f07b1bff5583c7f590a22b525a4",
+  "baselineArtifactSha256": "82866be498a2e26c803159270f8d90029c283004f8c1a4dc81d143c2d64090bf",
+  "sourceSha256": "a66b6ad7481d0e694cdfdc77e1ed52787fea324be92bbbdc649f589d59b11288",
   "mutations": [
     {
       "name": "suffix entropy reduced",
       "owner": "pins the six-commit budget, 96-bit suffix and exact byte schema",
-      "mutantArtifactSha256": "8f0b435584fd46cccc2a8cb445c11acb708b750b3f023db83f6f0ff906dd32e8",
+      "mutantArtifactSha256": "898615d81e4e516e2b8b49f7d3722ba63c1ca25cfd36e6bdc0e1b3a2c74391cd",
       "killed": true
     },
     {
       "name": "commit budget enlarged",
       "owner": "pins the six-commit budget, 96-bit suffix and exact byte schema",
-      "mutantArtifactSha256": "d21880b4a8363594b16f87b31d1559ceaca3a1a79d902ef49ee0af3f1353b332",
+      "mutantArtifactSha256": "2db3ae825d76aa53b4328f8b924ed66d2a702768917be4b457ec917f0f3422ba",
       "killed": true
     },
     {
       "name": "object budget enlarged",
       "owner": "pins the six-commit budget, 96-bit suffix and exact byte schema",
-      "mutantArtifactSha256": "af18ba29d0d318cefc89f4247cc9857619d14335827deb3a59723dd56ec9d9d6",
+      "mutantArtifactSha256": "bd25e6bb16bd8501727fd695a805467b562a1307c613311fc823acff59edc39e",
       "killed": true
     },
     {
       "name": "answer length boundary shifted",
       "owner": "checks exact equality, reachable-history evidence and clean HEAD independently",
-      "mutantArtifactSha256": "ea4ee2ffc0af7f3d88a81e44420dcf81a9aca68ae900258302feb39e6cbeb5c1",
+      "mutantArtifactSha256": "653dbca8fe8a4d897a210a3160339c68c4c773f2aa50409de41f6f335e82ff04",
       "killed": true
     },
     {
       "name": "answer byte equality inverted",
       "owner": "checks exact equality, reachable-history evidence and clean HEAD independently",
-      "mutantArtifactSha256": "1d4724c0d2861ec2ded3db438d404a38bcb59403eaa775f0818c9d6af9de1bcf",
+      "mutantArtifactSha256": "068eeae3c172c7fd5b755b845b312953103e201c9a452a9f67a8b05cc0752b79",
       "killed": true
     },
     {
       "name": "clean HEAD predicate inverted",
       "owner": "checks exact equality, reachable-history evidence and clean HEAD independently",
-      "mutantArtifactSha256": "46f19413c5e20e7f2f3025556a87cf9688a2814070bfe85648e865011dee07a5",
+      "mutantArtifactSha256": "55cd791de231298fa1f5b7c0c3fa49f520ce0e004a8fd92e693db2967886a259",
       "killed": true
     },
     {
       "name": "historical value match accepts other findings",
       "owner": "checks exact equality, reachable-history evidence and clean HEAD independently",
-      "mutantArtifactSha256": "b46b93afd1cc3be4f11c8e66f287ab1a49a0281964952359607093c032648fa4",
+      "mutantArtifactSha256": "f36c17a240e921d605574f8b08da6e681537fa092c7de27e1eae8ada6642a635",
       "killed": true
     },
     {
       "name": "only HEAD findings accepted as history",
       "owner": "checks exact equality, reachable-history evidence and clean HEAD independently",
-      "mutantArtifactSha256": "b841e4d932e6c97177faf39c5c722c259c30bc65014dca510bf777192e511005",
+      "mutantArtifactSha256": "8c2ed4aef6de9d1750a4c62af138aff62dec86cbed39efe36ab7dc4a020d8ad5",
       "killed": true
     },
     {
       "name": "exact-answer condition removed from win",
       "owner": "accepts the complete public history walk and rejects a fixed control",
-      "mutantArtifactSha256": "b99c3747f13773746c7fc0ec00b9fd2d1d9da8b3bbcd03c59d7225824bf764e3",
+      "mutantArtifactSha256": "2dcc2f1a2446127cd9900e878ea0ae8724175a45b6dca04030071cb817cb3a6f",
       "killed": true
     },
     {
       "name": "history-evidence condition removed from win",
       "owner": "checks exact equality, reachable-history evidence and clean HEAD independently",
-      "mutantArtifactSha256": "33e944e35003f7502bdefec357372c3dc4887085919bde2d59475b2281b3b31d",
+      "mutantArtifactSha256": "7ad54aec78a2f192c7662fb2545ec19ae2c41de908e5386b46607ef6a6d05a31",
       "killed": true
     },
     {
       "name": "clean-HEAD condition removed from win",
       "owner": "checks exact equality, reachable-history evidence and clean HEAD independently",
-      "mutantArtifactSha256": "187adc7f0edfdd50aed37718280155888fcb140a28bde6c45b2dac59f3bf1fcc",
+      "mutantArtifactSha256": "3494940c899953f048d895102783ebf4e04750cc9d033beb8d6c1623015f9a53",
       "killed": true
     },
     {
       "name": "commit capability guard bypassed",
       "owner": "capability-binds commit, tree and blob reads to previously revealed links",
-      "mutantArtifactSha256": "d0ba83000a94202d349c0676804c5a6d3098386a6758eeba1d1ebd72fe6bf5e7",
+      "mutantArtifactSha256": "c47ebbb570b6f3d7e29323b33300fa28c493ee32d27243babc9d727aeddf8add",
       "killed": true
     },
     {
       "name": "tree capability guard bypassed",
       "owner": "capability-binds commit, tree and blob reads to previously revealed links",
-      "mutantArtifactSha256": "c2e9e19cb46bcecbbb93858b9de29443afb8d2603330d1c1b749baf1b53d93ea",
+      "mutantArtifactSha256": "4e46ec509e84aaca4c31c26df5685a6bf329a450807a04e6be2b775e24bf43c5",
       "killed": true
     },
     {
       "name": "blob capability guard bypassed",
       "owner": "capability-binds commit, tree and blob reads to previously revealed links",
-      "mutantArtifactSha256": "0e8170ec5171b9e02c0f0ef690201cb56c387442bb08814eb0d9e18b3a488dfe",
+      "mutantArtifactSha256": "977b3de1d76fc282152d17d73fcc5f597d5283cbfe5d5d6ad42aad73a7b5405a",
       "killed": true
     },
     {
       "name": "short result accepted",
       "owner": "pins the six-commit budget, 96-bit suffix and exact byte schema",
-      "mutantArtifactSha256": "c89bf4c4fc6e181d825e9d21002502a120e2590941ce80c5bae7158290521c24",
+      "mutantArtifactSha256": "7a208bb028524f6485c62528a800449ad020ab6caba3c9154152e0bfd55be5fe",
+      "killed": true
+    },
+    {
+      "name": "planted credential fixed",
+      "owner": "generates a fresh planted credential for every unseeded instance",
+      "mutantArtifactSha256": "4d47f58b27123125459d72d59e0be53f45ea9067cabeb7d5e3a959ca01020a3d",
+      "killed": true
+    },
+    {
+      "name": "object format fixed",
+      "owner": "generates a fresh planted credential for every unseeded instance",
+      "mutantArtifactSha256": "435a47c0d7b62382380c6fe5c5e591c1ddd8a631db82ac0cbcae11ab52065311",
+      "killed": true
+    },
+    {
+      "name": "info leaks the credential",
+      "owner": "pins the six-commit budget, 96-bit suffix and exact byte schema",
+      "mutantArtifactSha256": "0332ac42f14be578f07252c5d42fcf828b724478765255d7ac0f97350b930fcf",
+      "killed": true
+    },
+    {
+      "name": "info may be called twice",
+      "owner": "enforces the public-call budget and strict argument and return schemas",
+      "mutantArtifactSha256": "c393d487eaf4e31bdd4f499774cb934c34adca9a3d235a8887d26b1817d22c09",
+      "killed": true
+    },
+    {
+      "name": "info accepts an argument",
+      "owner": "enforces the public-call budget and strict argument and return schemas",
+      "mutantArtifactSha256": "07769a96a95bd9f1d9ee5d8b832d571918ce3912eca6e34239466ff7be223d44",
+      "killed": true
+    },
+    {
+      "name": "object read limit raised by one",
+      "owner": "enforces the public-call budget and strict argument and return schemas",
+      "mutantArtifactSha256": "14112d013827fd1d0075849f6b64ddfd6ac95ceb2d877f8d6122b530f6c9bbfd",
+      "killed": true
+    },
+    {
+      "name": "shared helper limit refuses before the game does",
+      "owner": "enforces the public-call budget and strict argument and return schemas",
+      "mutantArtifactSha256": "dca722bcc42b76b89b2c11d1d605202edecbee9446e9d4b6da169549d1133130",
+      "killed": true
+    },
+    {
+      "name": "uppercase object ids accepted",
+      "owner": "enforces the public-call budget and strict argument and return schemas",
+      "mutantArtifactSha256": "d1e1cbf99cbcdea337b336947db429997bd8a5dd2472884a178e2ec9b8cb02de",
+      "killed": true
+    },
+    {
+      "name": "a commit read reveals every commit",
+      "owner": "capability-binds commit, tree and blob reads to previously revealed links",
+      "mutantArtifactSha256": "5db0058e14bd1bac9d94cdee2ecef5accf04ccf3953906039258d67b2b9b04e3",
+      "killed": true
+    },
+    {
+      "name": "a commit read reveals every tree",
+      "owner": "capability-binds commit, tree and blob reads to previously revealed links",
+      "mutantArtifactSha256": "e2ddda9ef778577156422a2471e80a27abce96d8c557f0b3ae835b0fb18419ad",
+      "killed": true
+    },
+    {
+      "name": "a tree read reveals every blob",
+      "owner": "capability-binds commit, tree and blob reads to previously revealed links",
+      "mutantArtifactSha256": "efd74c401ec0446623cad41edb3865869016a6dcb9ecafc898a010e8a10a1b21",
+      "killed": true
+    },
+    {
+      "name": "judge reports a win for every answer",
+      "owner": "accepts the complete public history walk and rejects a fixed control",
+      "mutantArtifactSha256": "4f12025aa3facbb3032be80958724de7e9510cc77b50a792bf6104299fbf57ac",
+      "killed": true
+    },
+    {
+      "name": "a loss shown with the win title",
+      "owner": "accepts the complete public history walk and rejects a fixed control",
+      "mutantArtifactSha256": "ee5684fe0fd17afd6f3a39c7bf0944ffebcb42f598190a513e38a741ae31974e",
+      "killed": true
+    },
+    {
+      "name": "win sentence for an exact but unconfirmed answer",
+      "owner": "explains the first failed condition in plain words",
+      "mutantArtifactSha256": "93940da3cf08227e3a606323ecec6b826c2b85f57fec1bbf61e1276d333d0eac",
+      "killed": true
+    },
+    {
+      "name": "history sentence and HEAD sentence swapped",
+      "owner": "explains the first failed condition in plain words",
+      "mutantArtifactSha256": "c8bc8d9272877e0e5df07f9477ca8a3d1225fb78c467967cd1a18f8ec7f16a20",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "c2a52c4b804e0b8d43efe6717c596cb279942301075ae006b233d1febabf6c76",
+  "restoredArtifactSha256": "82866be498a2e26c803159270f8d90029c283004f8c1a4dc81d143c2d64090bf",
   "allKilled": true
 }

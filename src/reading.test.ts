@@ -77,7 +77,7 @@ describe('Ghost Commit Further reading data', () => {
     expect(card.notes?.[0]).toContain('Pushed by Accident')
     expect(card.links?.[0]).toEqual({
       href: 'https://www.usenix.org/conference/usenixsecurity23/presentation/krause',
-      label: 'Krause et al. (2023), official USENIX source; no DOI, official source (no DOI)',
+      label: 'Krause et al. (2023), USENIX Security, official source (no DOI)',
     })
   })
 })
