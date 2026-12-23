@@ -1,0 +1,75 @@
+[
+  {
+    "label": "Repository and object graph",
+    "citation": "Hammad Afzali, Santiago Torres-Arias, Reza Curtmola and Justin Cappos, “le-git-imate,” Proceedings of the 2018 on Asia Conference on Computer and Communications Security, 2018, pp. 469–482.",
+    "doi": "10.1145/3196494.3196523",
+    "catalogId": "CL13019",
+    "checkedUtc": "2026-12-14",
+    "note": "The repository-security model separates Git object integrity and update authenticity from the secrecy of file contents committed into history."
+  },
+  {
+    "label": "Repository and object graph",
+    "citation": "Git Project, “Hash Function Transition,” Git documentation.",
+    "doi": null,
+    "officialSource": "https://git-scm.com/docs/hash-function-transition",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Project documentation published by the Git project on git-scm.com; it has no DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-14",
+    "note": "The object-format documentation gives the SHA-1 and SHA-256 identifier widths and transition boundary reproduced by the live repository selector."
+  },
+  {
+    "label": "SHA-1 collision attack",
+    "citation": "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini and Yarik Markov, “The First Collision for Full SHA-1,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 570–596.",
+    "doi": "10.1007/978-3-319-63688-7_19",
+    "catalogId": "CL228",
+    "checkedUtc": "2026-12-23",
+    "note": "Reports the first collision for the full SHA-1 hash function, the break behind this page’s note that SHA-1 no longer resists collisions and one reason Git gained the SHA-256 object format the repository selector switches to; nothing in this lab depends on collision resistance."
+  },
+  {
+    "label": "Secret leakage in public repositories",
+    "citation": "Michael Meli, Matthew R. McNiece and Bradley Reaves, “How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories,” Network and Distributed System Security Symposium (NDSS 2019), 2019.",
+    "doi": "10.14722/ndss.2019.23418",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "A nearly six-month scan of public GitHub commits and a snapshot of 13% of open-source repositories, searched for private key files and distinctive API key formats much as the format rules here do, found leaked secrets in over 100,000 repositories and thousands of new ones every day: the scale behind this lab’s warning that public-repository crawlers find a pushed key quickly."
+  },
+  {
+    "label": "HEAD scan versus history walk",
+    "citation": "Soufian El Yadmani, Olga Gadyatskaya and Yury Zhauniarovich, “The File That Contained the Keys Has Been Removed: An Empirical Analysis of Secret Leaks in Cloud Buckets and Responsible Disclosure Outcomes,” 2025 IEEE Symposium on Security and Privacy (SP), 2025, pp. 3180–3198.",
+    "doi": "10.1109/SP61157.2025.00009",
+    "catalogId": "CL17626",
+    "checkedUtc": "2026-12-14",
+    "note": "The empirical study follows removed secret-bearing files and disclosure outcomes, the same gap between current-state cleanup and exposure that this comparison illustrates."
+  },
+  {
+    "label": "Shannon entropy, the original definition",
+    "citation": "Claude E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, vol. 27, no. 3, 1948, pp. 379–423.",
+    "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+    "catalogId": "CL18624",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that defines the entropy H = −Σ p·log₂p of a source from the statistical structure of its messages, the sum the entropy exhibit adds up character by character. Entropy measures how evenly a string uses its symbols, which is why this lab calls a high score a hint, not proof, of a secret."
+  },
+  {
+    "label": "Challenge",
+    "citation": "Alexander Krause, Jan H. Klemmer, Nicolas Huaman, Dominik Wermke, Yasemin Acar and Sascha Fahl, “Pushed by Accident: A Mixed-Methods Study on Strategies of Handling Secret Information in Source Code Repositories,” 32nd USENIX Security Symposium (USENIX Security 23), 2023, pp. 2527–2544.",
+    "doi": null,
+    "officialSource": "https://www.usenix.org/conference/usenixsecurity23/presentation/krause",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "USENIX publishes its Security Symposium papers open access on usenix.org without DOIs.",
+    "catalogId": "CL21805",
+    "checkedUtc": "2026-12-14",
+    "note": "The study distinguishes revocation or renewal, history cleanup and removal from current source; the challenge isolates why current-source removal alone leaves a reachable credential."
+  },
+  {
+    "label": "Delete versus revoke",
+    "citation": "GitHub, “Removing sensitive data from a repository,” GitHub documentation.",
+    "doi": null,
+    "officialSource": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Product documentation published by GitHub on docs.github.com; it has no DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-14",
+    "note": "The official procedure puts credential revocation and coordinated history cleanup in separate steps and names the copies a rewrite cannot recall."
+  }
+]

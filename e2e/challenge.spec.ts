@@ -126,7 +126,7 @@ test.describe('Python Ghost Commit history-recovery Challenge', () => {
     await expect(page.locator('#student-share-status')).toContainText('too long')
     const results = await new AxeBuilder({ page })
       .include('#challenge')
-      .include('#lecture-reading')
+      .include('#further-reading')
       .analyze()
     expect(results.violations).toEqual([])
   })

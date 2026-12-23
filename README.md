@@ -56,16 +56,24 @@ The **Recover** Challenge runs student-written Python against the same real Git 
 
 Return exactly 37 UTF-8 bytes. The checker independently requires all three conditions: exact credential equality, a matching value in reachable non-HEAD history, and a clean HEAD-only scan. Exceptions, malformed calls, wrong return types, over-budget access, and timeouts fail closed. The supplied public history walk scores 10/10 fresh trials; a fixed blind suffix scores 0/10 and has success probability 2⁻⁹⁶. Python and Pyodide load only after Run, and the downloadable kit reproduces the game without browser or third-party Python dependencies.
 
-## Primary Sources
+## Further Reading
 
-The live **Further reading** section renders this same reviewed five-source set from `src/reading.ts`, grouped by the exhibit each source supports. All records were rechecked on 2026-12-14.
+<!-- BEGIN GENERATED FURTHER READING -->
 
-- **Repository and object graph.** Hammad Afzali, Santiago Torres-Arias, Reza Curtmola and Justin Cappos, “le-git-imate,” *Proceedings of the 2018 on Asia Conference on Computer and Communications Security*, 2018, pp. 469–482. [doi:10.1145/3196494.3196523](https://doi.org/10.1145/3196494.3196523). Git Project, “Hash Function Transition,” Git documentation. [Official source; no DOI](https://git-scm.com/docs/hash-function-transition).
-- **HEAD scan versus history walk.** Soufian El Yadmani, Olga Gadyatskaya and Yury Zhauniarovich, “The File That Contained the Keys Has Been Removed: An Empirical Analysis of Secret Leaks in Cloud Buckets and Responsible Disclosure Outcomes,” *2025 IEEE Symposium on Security and Privacy (SP)*, 2025, pp. 3180–3198. [doi:10.1109/SP61157.2025.00009](https://doi.org/10.1109/SP61157.2025.00009).
-- **Challenge.** Alexander Krause, Jan H. Klemmer, Nicolas Huaman, Dominik Wermke, Yasemin Acar and Sascha Fahl, “Pushed by Accident: A Mixed-Methods Study on Strategies of Handling Secret Information in Source Code Repositories,” *32nd USENIX Security Symposium (USENIX Security 23)*, 2023, pp. 2527–2544. [Official USENIX source; no DOI](https://www.usenix.org/conference/usenixsecurity23/presentation/krause).
-- **Delete versus revoke.** GitHub, “Removing sensitive data from a repository,” GitHub documentation. [Official source; no DOI](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
-The accuracy pass found **0 claims requiring correction, 0 blocked claims, and 5 no-change source checks**. The language stays deliberately narrow: the lab demonstrates reachable-history exposure and credential response, not a hash collision, hash preimage attack, complete host-retention model, or production secret scanner.
+- **Repository and object graph.** Hammad Afzali, Santiago Torres-Arias, Reza Curtmola and Justin Cappos, “le-git-imate,” Proceedings of the 2018 on Asia Conference on Computer and Communications Security, 2018, pp. 469–482. [doi:10.1145/3196494.3196523](https://doi.org/10.1145/3196494.3196523). The repository-security model separates Git object integrity and update authenticity from the secrecy of file contents committed into history.
+- **Repository and object graph.** Git Project, “Hash Function Transition,” Git documentation. [Official source (no DOI)](https://git-scm.com/docs/hash-function-transition). The object-format documentation gives the SHA-1 and SHA-256 identifier widths and transition boundary reproduced by the live repository selector.
+- **SHA-1 collision attack.** Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini and Yarik Markov, “The First Collision for Full SHA-1,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 570–596. [doi:10.1007/978-3-319-63688-7_19](https://doi.org/10.1007/978-3-319-63688-7_19). Reports the first collision for the full SHA-1 hash function, the break behind this page’s note that SHA-1 no longer resists collisions and one reason Git gained the SHA-256 object format the repository selector switches to; nothing in this lab depends on collision resistance.
+- **Secret leakage in public repositories.** Michael Meli, Matthew R. McNiece and Bradley Reaves, “How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories,” Network and Distributed System Security Symposium (NDSS 2019), 2019. [doi:10.14722/ndss.2019.23418](https://doi.org/10.14722/ndss.2019.23418). A nearly six-month scan of public GitHub commits and a snapshot of 13% of open-source repositories, searched for private key files and distinctive API key formats much as the format rules here do, found leaked secrets in over 100,000 repositories and thousands of new ones every day: the scale behind this lab’s warning that public-repository crawlers find a pushed key quickly.
+- **HEAD scan versus history walk.** Soufian El Yadmani, Olga Gadyatskaya and Yury Zhauniarovich, “The File That Contained the Keys Has Been Removed: An Empirical Analysis of Secret Leaks in Cloud Buckets and Responsible Disclosure Outcomes,” 2025 IEEE Symposium on Security and Privacy (SP), 2025, pp. 3180–3198. [doi:10.1109/SP61157.2025.00009](https://doi.org/10.1109/SP61157.2025.00009). The empirical study follows removed secret-bearing files and disclosure outcomes, the same gap between current-state cleanup and exposure that this comparison illustrates.
+- **Shannon entropy, the original definition.** Claude E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, vol. 27, no. 3, 1948, pp. 379–423. [doi:10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x). The paper that defines the entropy H = −Σ p·log₂p of a source from the statistical structure of its messages, the sum the entropy exhibit adds up character by character. Entropy measures how evenly a string uses its symbols, which is why this lab calls a high score a hint, not proof, of a secret.
+- **Challenge.** Alexander Krause, Jan H. Klemmer, Nicolas Huaman, Dominik Wermke, Yasemin Acar and Sascha Fahl, “Pushed by Accident: A Mixed-Methods Study on Strategies of Handling Secret Information in Source Code Repositories,” 32nd USENIX Security Symposium (USENIX Security 23), 2023, pp. 2527–2544. [Official source (no DOI)](https://www.usenix.org/conference/usenixsecurity23/presentation/krause). The study distinguishes revocation or renewal, history cleanup and removal from current source; the challenge isolates why current-source removal alone leaves a reachable credential.
+- **Delete versus revoke.** GitHub, “Removing sensitive data from a repository,” GitHub documentation. [Official source (no DOI)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository). The official procedure puts credential revocation and coordinated history cleanup in separate steps and names the copies a rewrite cannot recall.
+
+<!-- END GENERATED FURTHER READING -->
+
+The 2026-12-14 accuracy pass over the five sources then on this list found **0 claims requiring correction, 0 blocked claims, and 5 no-change source checks**. The language stays deliberately narrow: the lab demonstrates reachable-history exposure and credential response, not a hash collision, hash preimage attack, complete host-retention model, or production secret scanner.
 
 ## What Can Go Wrong
 
@@ -102,11 +110,15 @@ npm run kat:regen    # drives the real git binary; rewrites src/git/git-objects.
 
 ## Related Demos
 
-- [crypto-lab-collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) — SHA-1 collisions, and what they do and do not mean for git.
-- [crypto-lab-envelope-kms](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) — key rotation done properly, with DEK/KEK envelopes.
-- [crypto-lab-entropy-collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) — what happens when the randomness behind a key was never there.
-- [crypto-lab-quantum-entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/) — min-entropy, the measure that actually bounds a guessing attacker.
-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — content-addressed, append-only structures and the proofs they support.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
+- [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/)
+- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
+- [Quantum Entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 
@@ -119,7 +131,7 @@ npm run kat:regen    # drives the real git binary; rewrites src/git/git-objects.
 | `src/scan/entropy.test.ts` | 20 | Hand-checkable entropy values, charset classification, scoring, the prose-versus-key measurement |
 | `src/scan/scanner.test.ts` | 22 | Tokenization, pattern rules, HEAD-versus-history behaviour |
 | `src/git/objects.independent.test.ts` | 6 | The same object ids recomputed a third way — Node's `crypto` over git's documented `<type> <size>\0<content>` preimage — plus git's published empty-blob and empty-tree constants |
-| `src/reading.test.ts` | 4 | Pinned source records, exhibit ownership, shared-renderer order and Challenge card notes |
+| `src/reading.test.ts` | 4 | Pinned `src/reading.json` records, exhibit ownership, generated-section order and Challenge card notes |
 | `src/readme-counts.test.ts` | 2 | That this table lists every test file in `src/` and that the total above is the sum of its rows |
 
 **67 known-answer values, generated by the real git binary.** `src/git/git-objects.kat.json` is produced by `tools/gen-git-kat.ts`, which builds the demo's repository twice with actual `git` (SHA-1 and SHA-256 object formats) using the same file bytes, author, and fixed timestamps the page uses, then records what git computed: 12 commit ids, 12 tree ids, 38 blob-id assertions, and 5 canonical values (git's empty blob, empty tree, and the `hello world` blob). The browser code must reproduce all of them or the suite fails. The fixture records the git version that generated it.

@@ -1,0 +1,98 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row (a row that holds an ePrint version gives the ePrint year). Meli, McNiece and Reaves (NDSS 2019) is not in the Master Catalog and was checked against OpenAlex alone. The Krause et al. (USENIX Security 2023), Git hash-function-transition and GitHub sensitive-data entries have no DOI and are listed by their official sources. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1145/3196494.3196523",
+      "title": "le-git-imate: Towards Verifiable Web-based Git Repositories",
+      "authors": [
+        "Hammad Afzali",
+        "Santiago Torres-Arias",
+        "Reza Curtmola",
+        "Justin Cappos"
+      ],
+      "year": 2018,
+      "venue": "ACM Asia Conference on Computer and Communications Security (ASIA CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "469-482",
+      "catalogId": "CL13019",
+      "catalogNote": "Title, year 2018 and first author Hammad Afzali match Master Catalog row CL13019.",
+      "citation": "Hammad Afzali, Santiago Torres-Arias, Reza Curtmola and Justin Cappos, “le-git-imate,” Proceedings of the 2018 on Asia Conference on Computer and Communications Security, 2018, pp. 469–482.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3196494.3196523",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-319-63688-7_19",
+      "title": "The First Collision for Full SHA-1",
+      "authors": [
+        "Marc Stevens",
+        "Elie Bursztein",
+        "Pierre Karpman",
+        "Ange Albertini",
+        "Yarik Markov"
+      ],
+      "year": 2017,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "570-596",
+      "catalogId": "CL228",
+      "catalogNote": "Catalog row CL228 holds the IACR ePrint version (2017/190) with no DOI; the DOI is the CRYPTO 2017 proceedings version. Title, year 2017 and first author Marc Stevens match the row.",
+      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"SHA-1\", \"collision attack\" and \"hash collisions\". The note keeps to the title, those keywords and the page’s own statement that SHA-1 is broken for collision resistance.",
+      "citation": "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini and Yarik Markov, “The First Collision for Full SHA-1,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 570–596.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-63688-7_19",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.14722/ndss.2019.23418",
+      "title": "How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories",
+      "authors": [
+        "Michael Meli",
+        "Matthew R. McNiece",
+        "Bradley Reaves"
+      ],
+      "year": 2019,
+      "venue": "Network and Distributed System Security Symposium",
+      "publisher": "Internet Society",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog; checked against OpenAlex alone (title, year 2019, first author Michael Meli).",
+      "citation": "Michael Meli, Matthew R. McNiece and Bradley Reaves, “How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories,” Network and Distributed System Security Symposium (NDSS 2019), 2019.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2019.23418",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/SP61157.2025.00009",
+      "title": "The File That Contained the Keys Has Been Removed: An Empirical Analysis of Secret Leaks in Cloud Buckets and Responsible Disclosure Outcomes",
+      "authors": [
+        "Soufian El Yadmani",
+        "Olga Gadyatskaya",
+        "Yury Zhauniarovich"
+      ],
+      "year": 2025,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "publisher": "IEEE Computer Society",
+      "pages": "3180-3198",
+      "catalogId": "CL17626",
+      "catalogNote": "Title, year 2025 and first author Soufian El Yadmani match Master Catalog row CL17626.",
+      "citation": "Soufian El Yadmani, Olga Gadyatskaya and Yury Zhauniarovich, “The File That Contained the Keys Has Been Removed: An Empirical Analysis of Secret Leaks in Cloud Buckets and Responsible Disclosure Outcomes,” 2025 IEEE Symposium on Security and Privacy (SP), 2025, pp. 3180–3198.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP61157.2025.00009",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "title": "A Mathematical Theory of Communication",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "year": 1948,
+      "venue": "Bell System Technical Journal",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "pages": "379-423",
+      "catalogId": "CL18624",
+      "catalogNote": "Catalog row CL18624 holds this paper with no DOI. Title, year 1948 and author Claude E. Shannon match the row.",
+      "abstractNote": "The OpenAlex abstract is the paper’s opening paragraph, which names the statistical structure of messages; the entropy definition the note cites is the paper’s own (Part I, choice, uncertainty and entropy).",
+      "citation": "Claude E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, vol. 27, no. 3, 1948, pp. 379–423.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1002/j.1538-7305.1948.tb01338.x",
+      "checkedUtc": "2026-12-23"
+    }
+  ]
+}
