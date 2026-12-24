@@ -1184,8 +1184,9 @@ body {
     grid-column: 1 / -1;
   }
 }
-/* A strip link lands its exhibit just under the sticky top bar. */
-#app main > section {
+/* A strip link, or #further-reading, lands just under the sticky top bar. */
+#app main > section,
+#further-reading {
   scroll-margin-top: 5rem;
 }
 

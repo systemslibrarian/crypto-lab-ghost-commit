@@ -69,6 +69,18 @@ async function boot(): Promise<void> {
 
   store.subscribe(() => preservingFocus(render))
   render()
+
+  // #lecture-reading is the address Further reading had before; shared links to it still land.
+  // This runs after the first render, because the panels drawn above push the section down.
+  const landOnReading = (): void => {
+    if (location.hash === '#lecture-reading') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#further-reading`)
+    }
+    if (location.hash === '#further-reading') byId('further-reading').scrollIntoView({ block: 'start' })
+  }
+  landOnReading()
+  window.addEventListener('hashchange', landOnReading)
+
   document.documentElement.setAttribute('data-app-ready', 'true')
 }
 

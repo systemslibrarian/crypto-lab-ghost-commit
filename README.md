@@ -126,6 +126,14 @@ npm run kat:regen    # drives the real git binary; rewrites src/git/git-objects.
 
 <!-- END GENERATED RELATED DEMOS -->
 
+### How the related labs connect to this one
+
+- [crypto-lab-collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) — SHA-1 collisions, and what they do and do not mean for git.
+- [crypto-lab-envelope-kms](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) — key rotation done properly, with DEK/KEK envelopes.
+- [crypto-lab-entropy-collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) — what happens when the randomness behind a key was never there.
+- [crypto-lab-quantum-entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/) — min-entropy, the measure that actually bounds a guessing attacker.
+- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — content-addressed, append-only structures and the proofs they support.
+
 ## Build & Verify
 
 **84 unit tests** (Vitest), all passing, colocated in `src/`:
