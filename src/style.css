@@ -224,7 +224,8 @@ body {
   letter-spacing: 0.14em;
   color: var(--accent);
 }
-.cl-hero-why-text {
+/* Under #app because `#app p` would otherwise win and take the gap below the label. */
+#app .cl-hero-why-text {
   margin: 0.35rem 0 0;
   font-size: 0.95rem;
   line-height: 1.5;
